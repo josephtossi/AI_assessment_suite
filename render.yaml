@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ai-assessment-suite
+    env: node
+    plan: free
+    autoDeploy: true
+    buildCommand: |
+      cd client
+      npm ci
+      npm run build
+      cd ../server
+      npm ci
+    startCommand: cd server && NODE_ENV=production node index.js
+    envVars:
+      - key: TOKEN_SECRET
+        generateValue: true

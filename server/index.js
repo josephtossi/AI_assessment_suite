@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
+const path = require('path');
 const db = require('./db');
 
 const app = express();
@@ -616,6 +617,23 @@ app.get('/media/ai/insights', auth, (req, res) => {
     }
   );
 });
+
+if (process.env.NODE_ENV === 'production') {
+  const clientDistPath = path.resolve(__dirname, '../client/dist');
+  app.use(express.static(clientDistPath));
+
+  app.get('*', (req, res, next) => {
+    if (
+      req.path.startsWith('/auth') ||
+      req.path.startsWith('/books') ||
+      req.path.startsWith('/media') ||
+      req.path.startsWith('/health')
+    ) {
+      return next();
+    }
+    return res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

@@ -68,11 +68,25 @@ Optional frontend env var:
 
 ## Deployment Notes
 
-1. Deploy backend (Render/Railway/any Node host) and persist `server/library.db` volume.
-2. Deploy frontend (Vercel/Netlify) and set `VITE_API_URL` to backend URL.
-3. Share:
-- GitHub repository link
-- Live frontend URL
+### Easiest Free Deployment (One URL, Front + Back Together)
+
+This repo includes `render.yaml` for one-click Render deployment.
+
+1. Push latest code to GitHub (`main` branch).
+2. Open [https://render.com](https://render.com) and sign in.
+3. Click `New` -> `Blueprint`.
+4. Select this GitHub repository: `AI_assessment_suite`.
+5. Confirm and deploy. Render will:
+   - build React frontend (`client/dist`)
+   - run Express backend (`server/index.js`)
+   - serve both from one URL
+6. After deploy completes, use your generated URL:
+   - `https://<your-render-service>.onrender.com`
+
+Notes:
+- This uses Render free tier.
+- SQLite file is stored on container disk; on free tier it can reset on redeploy/restart.
+- If you need persistent production data, attach a paid disk or move to a hosted DB.
 
 ## Key Files
 
