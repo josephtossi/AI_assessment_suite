@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
 const path = require('path');
+const fs = require('fs');
 const db = require('./db');
 
 const app = express();
@@ -618,8 +619,10 @@ app.get('/media/ai/insights', auth, (req, res) => {
   );
 });
 
-if (process.env.NODE_ENV === 'production') {
-  const clientDistPath = path.resolve(__dirname, '../client/dist');
+const clientDistPath = path.resolve(__dirname, '../client/dist');
+const hasClientBuild = fs.existsSync(path.join(clientDistPath, 'index.html'));
+
+if (hasClientBuild) {
   app.use(express.static(clientDistPath));
 
   app.get('*', (req, res, next) => {
